@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HEMALEKHA RAMESH — Full Stack Developer</title>
+    <meta name="description" content="Full Stack Developer Portfolio — React, Node.js, DevOps" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: { extend: { fontFamily: { grotesk: ['"Space Grotesk"','sans-serif'], inter: ['Inter','sans-serif'] } } }
+      }
+    </script>
+    <style>
+      /* ── Global reset & cursor ── */
+      *, *::before, *::after { box-sizing: border-box; cursor: none !important; }
+      body { margin: 0; background: #141414; color: #fff; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+      html { scroll-behavior: smooth; }
+      ::-webkit-scrollbar { width: 3px; }
+      ::-webkit-scrollbar-track { background: #141414; }
+      ::-webkit-scrollbar-thumb { background: #ff4c00; }
+
+      /* ── Scroll progress bar ── */
+      #scroll-bar { position: fixed; top: 0; left: 0; height: 2px; background: #ff4c00; transform-origin: left; z-index: 10000; pointer-events: none; }
+
+      /* ── Custom cursor ── */
+      #cursor-dot  { position: fixed; width: 8px; height: 8px; background: #ff4c00; border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: background 0.3s, transform 0.15s, opacity 0.15s; will-change: transform; }
+      #cursor-ring { position: fixed; width: 36px; height: 36px; border: 1.5px solid #ff4c00; border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: width 0.25s, height 0.25s, border-color 0.3s, background 0.25s, opacity 0.15s, transform 0.15s; will-change: transform; display: flex; align-items: center; justify-content: center; }
+      #cursor-ring .ring-label { font-size: 7px; font-weight: 700; color: #ff4c00; font-family: 'Space Grotesk', sans-serif; letter-spacing: 0.05em; opacity: 0; transition: opacity 0.15s; }
+
+      /* hover states applied via JS class toggling */
+      body.cursor-hover #cursor-dot  { opacity: 0; }
+      body.cursor-hover #cursor-ring { width: 56px; height: 56px; background: rgba(255,76,0,0.15); }
+      body.cursor-hover #cursor-ring .ring-label { opacity: 1; }
+      body.cursor-project #cursor-ring { border-color: #fff; }
+      body.cursor-avail #cursor-dot  { background: #000; }
+      body.cursor-avail #cursor-ring { border-color: #000; }
+      body.cursor-scrolling #cursor-ring { transform: translate(-50%,-50%) scaleY(0.6) !important; }
+      /* Section-based ring colors */
+      body.cs-skills  #cursor-ring { border-color: #fff; }
+      body.cs-dsa     #cursor-ring { border-color: #00ff88; }
+      body.cs-certs   #cursor-ring { border-color: #4fc3f7; }
+      body.cs-achieve #cursor-ring { border-color: #f7c948; }
+
+      /* ── Cursor trail dots ── */
+      .trail-dot { position: fixed; width: 5px; height: 5px; background: #ff4c00; border-radius: 50%; pointer-events: none; z-index: 9997; transform: translate(-50%,-50%); transition: opacity 0.4s; }
+
+      /* ── Card sidebar accent ── */
+      .sidebar-card { display: flex; background: #1c1c1c; border: 1px solid #2a2a2a; border-left: 4px solid #ff4c00; transition: border-left-width 0.2s ease, background 0.2s ease; }
+      .sidebar-card:hover { border-left-width: 8px; background: #212121; }
+
+      /* ── Buttons ── */
+      .btn-agency { position: relative; overflow: hidden; border: 1px solid #ff4c00; color: #ff4c00; background: transparent; padding: 8px 18px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+      .btn-agency::before { content: ''; position: absolute; inset: 0; background: #ff4c00; transform: translateX(-101%); transition: transform 0.3s ease; }
+      .btn-agency:hover::before { transform: translateX(0); }
+      .btn-agency span { position: relative; z-index: 1; transition: color 0.3s; }
+      .btn-agency:hover span { color: #141414; }
+      .btn-black { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #141414; background: #141414; color: #fff; padding: 8px 18px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; transition: background 0.2s; }
+      .btn-black:hover { background: #2a2a2a; }
+
+      /* ── Badges / pills ── */
+      .pill-dev   { display: inline-block; border: 1px solid rgba(255,76,0,0.4); color: #fff; background: transparent; padding: 3px 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; transition: background 0.2s, box-shadow 0.2s; }
+      .pill-dev:hover { background: rgba(255,76,0,0.15); animation: pillPulse 0.4s ease-out; }
+      .pill-ops   { display: inline-block; border: 1px solid #ff4c00; background: rgba(255,76,0,0.1); color: #ff4c00; padding: 3px 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; transition: background 0.2s; }
+      .pill-ops:hover { background: rgba(255,76,0,0.25); }
+      .pill-topic { display: inline-block; border: 1px solid #2a2a2a; color: #888; background: transparent; padding: 3px 10px; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; }
+
+      @keyframes pillPulse {
+        0%   { box-shadow: 0 0 0 0 rgba(255,76,0,0.4); }
+        70%  { box-shadow: 0 0 0 6px rgba(255,76,0,0); }
+        100% { box-shadow: 0 0 0 0 rgba(255,76,0,0); }
+      }
+
+      /* ── Stat / cert box ── */
+      .stat-box { background: #141414; border: 1px solid #2a2a2a; padding: 16px; text-align: center; flex: 1; }
+      .project-card { background: #1c1c1c; border: 1px solid #2a2a2a; padding: 20px; display: flex; flex-direction: column; gap: 10px; border-top: 2px solid transparent; transition: border-top-color 0.2s, transform 0.25s, background 0.2s; }
+      .project-card:hover { border-top-color: #ff4c00; transform: translateY(-4px); background: #212121; }
+      .project-card:hover .proj-num { color: #ff4c00; transform: scale(1.1); }
+      .proj-num { color: rgba(255,76,0,0.2); font-family: 'Space Grotesk',sans-serif; font-size: 28px; font-weight: 900; line-height: 1; transition: color 0.2s, transform 0.2s; }
+
+      /* ── Cert tile ── */
+      .cert-tile { background: #141414; border-top: 2px solid transparent; padding: 14px 16px; transition: border-top-color 0.2s, transform 0.2s; }
+      .cert-tile:hover { border-top-color: #ff4c00; transform: translateY(-3px); }
+
+      /* ── Contact row ── */
+      .contact-row { display: flex; align-items: center; gap: 12px; padding: 12px; border-bottom: 1px solid #2a2a2a; text-decoration: none; color: #888; font-size: 13px; transition: background 0.2s, color 0.2s; font-family: 'Inter', sans-serif; }
+      .contact-row:hover { background: #242424; color: #fff; }
+
+      /* ── Orange rule draw ── */
+      .orange-rule { height: 1px; background: linear-gradient(90deg,#ff4c00,transparent); width: 0; opacity: 0; animation: drawLine 0.6s ease-out 0.5s forwards; }
+      @keyframes drawLine { from { width: 0; opacity: 0; } to { width: 100%; opacity: 1; } }
+
+      /* ── Blink cursor ── */
+      @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+      .cursor-blink::after { content:'_'; color:#ff4c00; animation: blink 1s step-end infinite; }
+
+      /* ── Pulse dot ── */
+      @keyframes pulse-dot { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.5);opacity:0.6} }
+      .pulse-dot { animation: pulse-dot 1.5s ease-in-out infinite; }
+
+      /* ── Bounce arrow ── */
+      @keyframes bounceArrow { 0%,100%{transform:translateY(0)} 50%{transform:translateY(3px)} }
+      .bounce-arrow { display:inline-block; animation: bounceArrow 1s ease-in-out infinite; }
+
+      /* ── Section label ── */
+      .sec-label { font-family: 'Space Grotesk',sans-serif; font-size: 11px; letter-spacing: 0.15em; color: #444; text-transform: uppercase; margin-bottom: 16px; }
+    </style>
+  </head>
+  <body>
+    <div id="scroll-bar"></div>
+    <div id="cursor-dot"></div>
+    <div id="cursor-ring"><span class="ring-label">CLICK</span></div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
